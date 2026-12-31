@@ -164,12 +164,6 @@ I recommend to use git because you can easily update to the latest version just 
 
 For CMake-based projects (desktop), `CMakeLists.txt` provides a `TinySSH` INTERFACE target - see [Testing](https://github.com/pschatzmann/TinySSH/wiki/Testing).
 
-## Sponsor This Project
-
-If you find this library helpful, consider supporting its development:
-
-- [Buy me a coffee](https://www.buymeacoffee.com/philschatzh)
-- [PayPal](https://paypal.me/pschatzmann?country.x=CH&locale.x=en_US)
 
 ## License
 
