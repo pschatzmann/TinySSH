@@ -1,0 +1,15 @@
+# CMake build directories and test output
+build/
+build-*/
+Testing/
+
+# Doxygen output
+docs/html/
+docs/latex/
+
+# Editors and operating system files
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
