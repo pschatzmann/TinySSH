@@ -22,7 +22,8 @@ EthernetServer eth(22);
 TinySSHServer<EthernetServer, EthernetClient> server(eth);
 
 // Boards without a hardware random generator (e.g. SAMD21, Due) need another random source.
-// Read "Random numbers" in docs/platforms.md before you use this one:
+// Read "Random numbers" before you use this one:
+// https://github.com/pschatzmann/TinySSH/wiki/Platforms#random-numbers
 // tinytls::JitterEntropySource jitter;
 
 // Callback function for the led command
