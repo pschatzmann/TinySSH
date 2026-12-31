@@ -202,7 +202,7 @@ class SSHConnection : public SSHTransport {
         break;
       case MsgChannelExtendedData:  // the error output is merged with the output
         r.u32();
-        onData(r.string());
+        onData(r.string(), skip_error_output_);
         break;
       case MsgChannelEof:
         eof_received_ = true;
@@ -234,6 +234,7 @@ class SSHConnection : public SSHTransport {
     return true;
   }
 
+  bool skip_error_output_ = false;  ///< Ignores the error output of the command
   Channel channel_ = Channel::None;  ///< State of the channel
   uint32_t remote_id_ = 0;  ///< Channel number of the peer
 
@@ -283,13 +284,17 @@ class SSHConnection : public SSHTransport {
     onChannelOpened();
   }
 
-  void onData(Bytes data) {
+  void onData(Bytes data, bool skip = false) {
     if (data.len > rx_window_ || eof_received_) {
       protocolError("the peer ignores the window");
       return;
     }
     rx_window_ -= (uint32_t)data.len;
-    in_.push(data.data, data.len);
+    if (skip) {
+      growWindow();
+    } else {
+      in_.push(data.data, data.len);
+    }
   }
 
   /** Allows the peer to send more after data was read. */

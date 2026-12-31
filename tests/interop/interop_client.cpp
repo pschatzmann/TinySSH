@@ -1,10 +1,10 @@
 // Client for the tests with the OpenSSH server.
-// Usage: interop_client port user key_file fingerprint
+// Usage: interop_client port user key_file fingerprint empty_directory
 #include <Arduino.h>
 #include <WiFi.h>
 #include <fstream>
 #include <sstream>
-#include "TinySSHClient.h"
+#include "TinySFTPClient.h"
 
 static int failed = 0;
 
@@ -23,7 +23,7 @@ class StringPrint : public Print {
 };
 
 int run(int argc, char **argv) {
-  if (argc != 5) return 2;
+  if (argc != 6) return 2;
   uint16_t port = (uint16_t)atoi(argv[1]);
   std::ifstream in(argv[3]);
   std::stringstream key;
@@ -73,7 +73,28 @@ int run(int argc, char **argv) {
     if (c > 0) text += (char)c;
   }
   check(text.find("42") != std::string::npos, "shell output");
+
+  // SFTP: the server renews the keys during the transfers
+  TinySFTPClient sftp(client);
+  std::string path = std::string(argv[5]) + "/data";
+  check(sftp.begin(), "start SFTP");
+  std::string data;
+  for (int i = 0; i < 300000; i++) data += std::to_string(i % 997) + ",";
+  SFTPFile file = sftp.open(path.c_str(), SFTPMode::Write);
+  uint32_t start = millis();
+  check(file.write((const uint8_t *)data.data(), data.size()) == data.size() && file.close(), "SFTP upload");
+  uint32_t middle = millis();
+  out.text.clear();
+  check(sftp.get(path.c_str(), out) && out.text == data, "SFTP download");
+  printf("%d bytes: upload %d ms, download %d ms\n", (int)data.size(), (int)(middle - start), (int)(millis() - middle));
+  check(!sftp.exists("/does/not/exist") && sftp.lastStatus() == SFTPStatus::NoSuchFile, "SFTP status");
+  sftp.end();
+  check(client.execute(("wc -c < " + path).c_str(), out) == 0, "command after SFTP");
+  check(sftp.begin() && sftp.remove(path.c_str()), "SFTP again");
+  check(client.execute("true", out) == 0 && !sftp.isActive() && !sftp.exists(path.c_str()), "a command ends SFTP");
+  check(!client.subsystem("unknown") && client.loggedIn(), "unknown subsystem");
   client.stop();
+  check(!sftp.begin(), "SFTP without connection");
 
   uint8_t seed[32];
   client.createPrivateKey(seed);

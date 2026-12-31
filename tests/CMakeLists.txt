@@ -20,6 +20,22 @@ target_compile_definitions(tinyssh_timeout_tests PRIVATE TINYSSH_KEEPALIVE_MS=30
 add_test(NAME timeouts COMMAND tinyssh_timeout_tests timeouts_)
 set_tests_properties(timeouts PROPERTIES TIMEOUT 60)
 
+# The SFTP client with the SFTP server of OpenSSH, which is started without SSH
+find_program(SFTP_SERVER_EXECUTABLE sftp-server
+  PATHS /usr/lib/openssh /usr/libexec/openssh /usr/libexec /usr/lib/ssh /usr/local/libexec)
+if(SFTP_SERVER_EXECUTABLE)
+  add_executable(tinysftp_tests test_main.cpp test_sftp.cpp)
+  target_link_libraries(tinysftp_tests PRIVATE tinyssh_desktop)
+  target_compile_options(tinysftp_tests PRIVATE -Wall -Wextra -Werror)
+  target_compile_definitions(tinysftp_tests PRIVATE SFTP_SERVER="${SFTP_SERVER_EXECUTABLE}")
+  foreach(group sftp_files sftp_fuzz_1 sftp_fuzz_2)
+    add_test(NAME ${group} COMMAND tinysftp_tests ${group})
+    set_tests_properties(${group} PROPERTIES TIMEOUT 120)
+  endforeach()
+else()
+  message(WARNING "sftp-server not found: the SFTP tests are not available")
+endif()
+
 # Tests with OpenSSH over the local network
 add_executable(interop_server interop/interop_server.cpp interop/main.cpp)
 target_link_libraries(interop_server PRIVATE tinyssh_desktop)

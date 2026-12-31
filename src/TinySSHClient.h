@@ -50,8 +50,10 @@ class SSHClientSession : public SSHConnection {
     return false;
   }
 
-  /** True if the command fits into a message together with its header of 18 bytes. */
-  static bool fits(const char *command) { return strlen(command) + 18 <= MaxPayload; }
+  /** True if the command fits into a message together with its header of 18 bytes, or 23 for a subsystem. */
+  static bool fits(const char *command, bool subsystem) {
+    return strlen(command) + (subsystem ? 23 : 18) <= MaxPayload;
+  }
 
   /** Waits for the end of a key exchange, during which only short messages can be sent. */
   bool ready(uint32_t timeout) {
@@ -91,12 +93,13 @@ class SSHClientSession : public SSHConnection {
   }
 
   /** Opens a channel and starts a command, or a shell if command is nullptr. */
-  bool startChannel(const char *command, bool terminal, uint32_t timeout) {
+  bool startChannel(const char *command, bool terminal, uint32_t timeout, bool subsystem = false) {
     if (!authenticated_ || !alive()) return false;
     closeChannel();
     if (!wait(timeout, [this]() { return channelClosed(); })) return false;
     exit_status_ = -1;
     openChannel();
+    skip_error_output_ = subsystem;  // it must not be mixed with the data of a protocol
     if (!wait(timeout, [this]() { return channel_ != Channel::Opening; }) || channelClosed()) return false;
     if (terminal) {
       begin(MsgChannelRequest).u32(remote_id_).string("pty-req").boolean(true);
@@ -104,7 +107,7 @@ class SSHClientSession : public SSHConnection {
       if (!request(timeout)) return false;
     }
     if (!ready(timeout)) return false;
-    begin(MsgChannelRequest).u32(remote_id_).string(command == nullptr ? "shell" : "exec").boolean(true);
+    begin(MsgChannelRequest).u32(remote_id_).string(command == nullptr ? "shell" : subsystem ? "subsystem" : "exec").boolean(true);
     if (command != nullptr) writer().string(command);
     if (request(timeout)) return true;
     closeChannel();
@@ -419,6 +422,9 @@ class TinySSHClient : public Client {
   /// Starts a shell on the server. The output contains echo and prompts if a terminal is requested
   bool shell(bool terminal = true) { return startChannel(nullptr, terminal); }
 
+  /// Starts a subsystem of the server, e.g. "sftp": see TinySFTPClient
+  bool subsystem(const char *name) { return name != nullptr && startChannel(name, false, true); }
+
   /// Tells the command that there is no more input
   void sendEof() {
     if (session_ != nullptr) session_->sendEof();
@@ -510,14 +516,14 @@ class TinySSHClient : public Client {
     return session_->start(net_) && session_->login(user_, password_, timeout_);
   }
 
-  bool startChannel(const char *command, bool terminal) {
+  bool startChannel(const char *command, bool terminal, bool subsystem = false) {
     if (session_ == nullptr) return false;
-    if (command != nullptr && !tinyssh::SSHClientSession::fits(command)) {
+    if (command != nullptr && !tinyssh::SSHClientSession::fits(command, subsystem)) {
       error_ = tinyssh::SSHError::CommandTooLong;
       return false;
     }
     error_ = tinyssh::SSHError::None;
-    started_ = session_->startChannel(command, terminal, timeout_);
+    started_ = session_->startChannel(command, terminal, timeout_, subsystem);
     if (!started_ && session_->alive()) error_ = tinyssh::SSHError::ChannelFailed;
     return started_;
   }

@@ -9,6 +9,7 @@ TinySSH is a header-only SSH server and client for Arduino:
 - **Server**: use your own commands from any SSH client. The API corresponds to the
   [TinyTelnetServer](https://github.com/pschatzmann/TinyTelnetServer).
 - **Client**: execute commands on a computer or another board and read the output.
+- **Files**: the SFTP client uploads, downloads and manages files on a computer.
 - **Network**: WiFi, Ethernet and every other library with an Arduino `Client`.
 - **Cryptography**: provided by [TinyTLS](https://github.com/pschatzmann/TinyTLS).
 
@@ -30,8 +31,8 @@ TinySSH has a different goal: a small library that feels like Arduino.
 - **No additional tasks**: everything is done in `loop()`.
 - **Testable**: the same code runs on the desktop, where it is tested with OpenSSH.
 
-The price is a small scope: there is one modern algorithm for each purpose, and no RSA keys, SFTP,
-SCP or port forwarding. TinySSH is also new and has not been audited, see
+The price is a small scope: there is one modern algorithm for each purpose, and no RSA keys, SCP
+or port forwarding. SFTP is only available as client. TinySSH is also new and has not been audited, see
 [Security](https://github.com/pschatzmann/TinySSH/wiki/Security). Use one of the libraries above if you need more.
 
 ## Server
@@ -81,6 +82,34 @@ void readUptime() {
   }
 }
 ```
+
+## SFTP Client
+
+`TinySFTPClient` gives access to the files of an SSH server. It uses the connection of a
+`TinySSHClient`:
+
+```cpp
+#include "TinySFTPClient.h"
+
+TinySFTPClient sftp(client);
+
+void files() {  // after client.connect()
+  if (!sftp.begin()) return;
+  sftp.get("report.txt", Serial);              // download to any Print
+  sftp.put(sd_file, "data/values.csv");        // upload from any Stream
+
+  SFTPFile log = sftp.open("log.txt", SFTPMode::Append);  // use it like an Arduino File
+  log.println("hello");
+  if (!log.close()) Serial.println(sftp.statusText());
+
+  sftp.list("data", [](const SFTPInfo& info) { Serial.println(info.name); });
+  sftp.end();
+}
+```
+
+There are also `info()`, `exists()`, `remove()`, `rename()`, `mkdir()` and `rmdir()`. A command
+that is executed with the `TinySSHClient` ends SFTP; call `begin()` to use it again. See the
+example [wifi-sftp-client](examples/wifi-sftp-client/wifi-sftp-client.ino).
 
 ## Documentation
 

@@ -24,11 +24,13 @@ StrictModes no
 UsePAM no
 PasswordAuthentication yes
 RekeyLimit 500K
+Subsystem sftp internal-sftp
 END
 "$sshd" -D -e -f "$dir/config" > "$dir/sshd.log" 2>&1 &
 pid=$!
 sleep 1
-timeout 90 "$client" $port "$(id -un)" "$dir/user" "$(ssh-keygen -lf "$dir/host.pub" | cut -d' ' -f2)"
+mkdir "$dir/files"
+timeout 90 "$client" $port "$(id -un)" "$dir/user" "$(ssh-keygen -lf "$dir/host.pub" | cut -d' ' -f2)" "$dir/files"
 result=$?
 [ $result -eq 0 ] || cat "$dir/sshd.log"
 exit $result

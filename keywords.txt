@@ -1,6 +1,11 @@
 # Syntax coloring for TinySSH
 TinySSHServer	KEYWORD1
 TinySSHClient	KEYWORD1
+TinySFTPClient	KEYWORD1
+SFTPFile	KEYWORD1
+SFTPInfo	KEYWORD1
+SFTPMode	KEYWORD1
+SFTPStatus	KEYWORD1
 TinySSHLogger	KEYWORD1
 TinySSHLogLevel	KEYWORD1
 
@@ -37,3 +42,16 @@ exitStatus	KEYWORD2
 lastError	KEYWORD2
 errorText	KEYWORD2
 stop	KEYWORD2
+subsystem	KEYWORD2
+get	KEYWORD2
+put	KEYWORD2
+open	KEYWORD2
+list	KEYWORD2
+info	KEYWORD2
+exists	KEYWORD2
+remove	KEYWORD2
+rename	KEYWORD2
+mkdir	KEYWORD2
+rmdir	KEYWORD2
+lastStatus	KEYWORD2
+statusText	KEYWORD2
