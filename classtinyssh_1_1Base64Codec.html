@@ -88,9 +88,9 @@ $(function() {
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Static Public Member Functions</h2></td></tr>
-<tr class="memitem:ac6e4b9874724a1799583bb0038972641" id="r_ac6e4b9874724a1799583bb0038972641"><td class="memItemLeft" align="right" valign="top"><a class="el" href="memory_8h.html#a93171e0ec0766c24064ea733397eab8b">static</a> <a class="el" href="memory_8h.html#a93171e0ec0766c24064ea733397eab8b">size_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyssh_1_1Base64Codec.html#ac6e4b9874724a1799583bb0038972641">encode</a> (<a class="el" href="memory_8h.html#a93171e0ec0766c24064ea733397eab8b">const</a> <a class="el" href="memory_8h.html#a93171e0ec0766c24064ea733397eab8b">uint8_t</a> *<a class="el" href="memory_8h.html#a93171e0ec0766c24064ea733397eab8b">in</a>, <a class="el" href="memory_8h.html#a93171e0ec0766c24064ea733397eab8b">size_t</a> len, <a class="el" href="memory_8h.html#a93171e0ec0766c24064ea733397eab8b">char</a> *<a class="el" href="memory_8h.html#a93171e0ec0766c24064ea733397eab8b">out</a>, <a class="el" href="memory_8h.html#a93171e0ec0766c24064ea733397eab8b">bool</a> <a class="el" href="memory_8h.html#a93171e0ec0766c24064ea733397eab8b">padding</a>=<a class="el" href="memory_8h.html#a93171e0ec0766c24064ea733397eab8b">true</a>)</td></tr>
+<tr class="memitem:ac6e4b9874724a1799583bb0038972641" id="r_ac6e4b9874724a1799583bb0038972641"><td class="memItemLeft" align="right" valign="top">static size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyssh_1_1Base64Codec.html#ac6e4b9874724a1799583bb0038972641">encode</a> (const uint8_t *in, size_t len, char *out, bool padding=true)</td></tr>
 <tr class="separator:ac6e4b9874724a1799583bb0038972641"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a7dc659d863eb6bdf9c78ea0cf49e4267" id="r_a7dc659d863eb6bdf9c78ea0cf49e4267"><td class="memItemLeft" align="right" valign="top"><a class="el" href="memory_8h.html#a93171e0ec0766c24064ea733397eab8b">static</a> <a class="el" href="memory_8h.html#a93171e0ec0766c24064ea733397eab8b">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyssh_1_1Base64Codec.html#a7dc659d863eb6bdf9c78ea0cf49e4267">decode</a> (<a class="el" href="memory_8h.html#a93171e0ec0766c24064ea733397eab8b">const</a> <a class="el" href="memory_8h.html#a93171e0ec0766c24064ea733397eab8b">char</a> *<a class="el" href="memory_8h.html#a93171e0ec0766c24064ea733397eab8b">in</a>, <a class="el" href="memory_8h.html#a93171e0ec0766c24064ea733397eab8b">uint8_t</a> *<a class="el" href="memory_8h.html#a93171e0ec0766c24064ea733397eab8b">out</a>, <a class="el" href="memory_8h.html#a93171e0ec0766c24064ea733397eab8b">size_t</a> size, <a class="el" href="memory_8h.html#a93171e0ec0766c24064ea733397eab8b">size_t</a> &amp;len, <a class="el" href="memory_8h.html#a93171e0ec0766c24064ea733397eab8b">bool</a> <a class="el" href="memory_8h.html#a93171e0ec0766c24064ea733397eab8b">stop_at_blank</a>)</td></tr>
+<tr class="memitem:a7dc659d863eb6bdf9c78ea0cf49e4267" id="r_a7dc659d863eb6bdf9c78ea0cf49e4267"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyssh_1_1Base64Codec.html#a7dc659d863eb6bdf9c78ea0cf49e4267">decode</a> (const char *in, uint8_t *out, size_t size, size_t &amp;len, bool stop_at_blank)</td></tr>
 <tr class="separator:a7dc659d863eb6bdf9c78ea0cf49e4267"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
@@ -106,33 +106,33 @@ Static Public Member Functions</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="memory_8h.html#a93171e0ec0766c24064ea733397eab8b">static</a> <a class="el" href="memory_8h.html#a93171e0ec0766c24064ea733397eab8b">bool</a> tinyssh::Base64Codec::decode </td>
+          <td class="memname">static bool tinyssh::Base64Codec::decode </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="memory_8h.html#a93171e0ec0766c24064ea733397eab8b">const</a> <a class="el" href="memory_8h.html#a93171e0ec0766c24064ea733397eab8b">char</a> *&#160;</td>
+          <td class="paramtype">const char *&#160;</td>
           <td class="paramname"><em>in</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="memory_8h.html#a93171e0ec0766c24064ea733397eab8b">uint8_t</a> *&#160;</td>
+          <td class="paramtype">uint8_t *&#160;</td>
           <td class="paramname"><em>out</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="memory_8h.html#a93171e0ec0766c24064ea733397eab8b">size_t</a>&#160;</td>
+          <td class="paramtype">size_t&#160;</td>
           <td class="paramname"><em>size</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="memory_8h.html#a93171e0ec0766c24064ea733397eab8b">size_t</a> &amp;&#160;</td>
+          <td class="paramtype">size_t &amp;&#160;</td>
           <td class="paramname"><em>len</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="memory_8h.html#a93171e0ec0766c24064ea733397eab8b">bool</a>&#160;</td>
+          <td class="paramtype">bool&#160;</td>
           <td class="paramname"><em>stop_at_blank</em>&#160;</td>
         </tr>
         <tr>
@@ -161,28 +161,28 @@ Static Public Member Functions</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="memory_8h.html#a93171e0ec0766c24064ea733397eab8b">static</a> <a class="el" href="memory_8h.html#a93171e0ec0766c24064ea733397eab8b">size_t</a> tinyssh::Base64Codec::encode </td>
+          <td class="memname">static size_t tinyssh::Base64Codec::encode </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="memory_8h.html#a93171e0ec0766c24064ea733397eab8b">const</a> <a class="el" href="memory_8h.html#a93171e0ec0766c24064ea733397eab8b">uint8_t</a> *&#160;</td>
+          <td class="paramtype">const uint8_t *&#160;</td>
           <td class="paramname"><em>in</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="memory_8h.html#a93171e0ec0766c24064ea733397eab8b">size_t</a>&#160;</td>
+          <td class="paramtype">size_t&#160;</td>
           <td class="paramname"><em>len</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="memory_8h.html#a93171e0ec0766c24064ea733397eab8b">char</a> *&#160;</td>
+          <td class="paramtype">char *&#160;</td>
           <td class="paramname"><em>out</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="memory_8h.html#a93171e0ec0766c24064ea733397eab8b">bool</a>&#160;</td>
-          <td class="paramname"><em>padding</em> = <code><a class="el" href="memory_8h.html#a93171e0ec0766c24064ea733397eab8b">true</a></code>&#160;</td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>padding</em> = <code>true</code>&#160;</td>
         </tr>
         <tr>
           <td></td>

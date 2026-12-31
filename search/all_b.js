@@ -5,5 +5,7 @@ var searchData=
   ['maxpayload_2',['MaxPayload',['../classtinyssh_1_1SSHTransport.html#a970e12750e086cc2a68a5feac753928a',1,'tinyssh::SSHTransport']]],
   ['memory_2eh_3',['memory.h',['../memory_8h.html',1,'']]],
   ['message_4',['Message',['../protocol_8h.html#a7038afd43634716b81cd1c3419846222',1,'tinyssh']]],
-  ['msguserauthinforequest_5',['MsgUserauthInfoRequest',['../protocol_8h.html#a7038afd43634716b81cd1c3419846222a7daf80f443b7ed859f57bce7195be325',1,'tinyssh']]]
+  ['mkdir_5',['mkdir',['../classTinySFTPClient.html#a6df224c91c29019be2bb4542e28ba9d5',1,'TinySFTPClient']]],
+  ['modified_6',['modified',['../structSFTPInfo.html#a16754212077fe67f150f8feb570c2beb',1,'SFTPInfo']]],
+  ['msguserauthinforequest_7',['MsgUserauthInfoRequest',['../protocol_8h.html#a7038afd43634716b81cd1c3419846222a7daf80f443b7ed859f57bce7195be325',1,'tinyssh']]]
 ];

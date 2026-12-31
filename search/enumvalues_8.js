@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['randomfailed_0',['RandomFailed',['../protocol_8h.html#a3675402c08c442d5ae576d33f8bdb8b8ab20da2e68cdf4f577e97841a0e09c0a3',1,'tinyssh']]]
+  ['localerror_0',['LocalError',['../TinySFTPClient_8h.html#ab332fcc773d9292c835b38870e936822aa74af6d76d74a4a8223ba094a33ab60c',1,'TinySFTPClient.h']]]
 ];

@@ -1,5 +1,4 @@
 var searchData=
 [
-  ['macerror_0',['MacError',['../protocol_8h.html#a3675402c08c442d5ae576d33f8bdb8b8aa04a6827fde4e8747b90f39faf2243ed',1,'tinyssh']]],
-  ['msguserauthinforequest_1',['MsgUserauthInfoRequest',['../protocol_8h.html#a7038afd43634716b81cd1c3419846222a7daf80f443b7ed859f57bce7195be325',1,'tinyssh']]]
+  ['failure_0',['Failure',['../TinySFTPClient_8h.html#ab332fcc773d9292c835b38870e936822ae139a585510a502bbf1841cf589f5086',1,'TinySFTPClient.h']]]
 ];

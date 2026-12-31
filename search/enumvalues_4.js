@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['keyexchangefailed_0',['KeyExchangeFailed',['../protocol_8h.html#a3675402c08c442d5ae576d33f8bdb8b8a706fe4e046d592c011c85250ba922414',1,'tinyssh']]]
+  ['eof_0',['Eof',['../TinySFTPClient_8h.html#ab332fcc773d9292c835b38870e936822a49650dcc55dc413da4032cbe44b15d37',1,'TinySFTPClient.h']]]
 ];

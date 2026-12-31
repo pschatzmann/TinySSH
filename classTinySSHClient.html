@@ -201,6 +201,10 @@ int&#160;</td><td class="memItemRight" valign="bottom"><b>execute</b> (const cha
 bool&#160;</td><td class="memItemRight" valign="bottom"><b>shell</b> (bool terminal=true)</td></tr>
 <tr class="memdesc:a7dd41e8aff8c01b55d3ad7c7494f113f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Starts a shell on the server. The output contains echo and prompts if a terminal is requested. <br /></td></tr>
 <tr class="separator:a7dd41e8aff8c01b55d3ad7c7494f113f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9cba270f04d4c3365649033f73af235f" id="r_a9cba270f04d4c3365649033f73af235f"><td class="memItemLeft" align="right" valign="top"><a id="a9cba270f04d4c3365649033f73af235f" name="a9cba270f04d4c3365649033f73af235f"></a>
+bool&#160;</td><td class="memItemRight" valign="bottom"><b>subsystem</b> (const char *name)</td></tr>
+<tr class="memdesc:a9cba270f04d4c3365649033f73af235f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Starts a subsystem of the server, e.g. "sftp": see <a class="el" href="classTinySFTPClient.html" title="SFTP client (protocol version 3) which uses the connection of a TinySSHClient.">TinySFTPClient</a>. <br /></td></tr>
+<tr class="separator:a9cba270f04d4c3365649033f73af235f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a53ce762e4b4e71ddc502407237dac271" id="r_a53ce762e4b4e71ddc502407237dac271"><td class="memItemLeft" align="right" valign="top"><a id="a53ce762e4b4e71ddc502407237dac271" name="a53ce762e4b4e71ddc502407237dac271"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>sendEof</b> ()</td></tr>
 <tr class="memdesc:a53ce762e4b4e71ddc502407237dac271"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tells the command that there is no more input. <br /></td></tr>
@@ -249,7 +253,7 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>flush</b> () override
 <div class="line">  client.execute(<span class="stringliteral">&quot;uptime&quot;</span>, Serial);</div>
 <div class="line">  client.stop();</div>
 <div class="line">}</div>
-<div class="ttc" id="aclassTinySSHClient_html"><div class="ttname"><a href="classTinySSHClient.html">TinySSHClient</a></div><div class="ttdoc">SSH client over any Arduino network client, e.g. WiFiClient or EthernetClient.</div><div class="ttdef"><b>Definition</b> TinySSHClient.h:266</div></div>
+<div class="ttc" id="aclassTinySSHClient_html"><div class="ttname"><a href="classTinySSHClient.html">TinySSHClient</a></div><div class="ttdoc">SSH client over any Arduino network client, e.g. WiFiClient or EthernetClient.</div><div class="ttdef"><b>Definition</b> TinySSHClient.h:269</div></div>
 </div><!-- fragment --> </div><hr/>The documentation for this class was generated from the following file:<ul>
 <li>src/<a class="el" href="TinySSHClient_8h_source.html">TinySSHClient.h</a></li>
 </ul>

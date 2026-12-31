@@ -88,11 +88,11 @@ $(function() {
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Static Public Member Functions</h2></td></tr>
-<tr class="memitem:a14870ab9e5f497fcd6a5372de67fad37" id="r_a14870ab9e5f497fcd6a5372de67fad37"><td class="memItemLeft" align="right" valign="top"><a class="el" href="memory_8h.html#a93171e0ec0766c24064ea733397eab8b">static</a> <a class="el" href="memory_8h.html#a93171e0ec0766c24064ea733397eab8b">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyssh_1_1NoDelay.html#a14870ab9e5f497fcd6a5372de67fad37">apply</a> (<a class="el" href="memory_8h.html#a93171e0ec0766c24064ea733397eab8b">NetClient</a> &amp;<a class="el" href="memory_8h.html#a93171e0ec0766c24064ea733397eab8b">client</a>)</td></tr>
+<tr class="memitem:a14870ab9e5f497fcd6a5372de67fad37" id="r_a14870ab9e5f497fcd6a5372de67fad37"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyssh_1_1NoDelay.html#a14870ab9e5f497fcd6a5372de67fad37">apply</a> (NetClient &amp;client)</td></tr>
 <tr class="separator:a14870ab9e5f497fcd6a5372de67fad37"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><div class="compoundTemplParams">template&lt;<a class="el" href="memory_8h.html#a93171e0ec0766c24064ea733397eab8b">class</a> <a class="el" href="memory_8h.html#a93171e0ec0766c24064ea733397eab8b">NetClient</a>&gt;<br />
+<div class="textblock"><div class="compoundTemplParams">template&lt;class NetClient&gt;<br />
 class tinyssh::NoDelay&lt; NetClient &gt;</div><p>Calls setNoDelay(true) for the network clients that have this method. </p>
 <p>SSH sends many small packets that the peer waits for. The Nagle algorithm would delay each of them by up to 40 ms or more. </p>
 </div><h2 class="groupheader">Member Function Documentation</h2>
@@ -102,15 +102,15 @@ class tinyssh::NoDelay&lt; NetClient &gt;</div><p>Calls setNoDelay(true) for the
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;<a class="el" href="memory_8h.html#a93171e0ec0766c24064ea733397eab8b">class</a> <a class="el" href="memory_8h.html#a93171e0ec0766c24064ea733397eab8b">NetClient</a> &gt; </div>
+template&lt;class NetClient &gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="memory_8h.html#a93171e0ec0766c24064ea733397eab8b">static</a> <a class="el" href="memory_8h.html#a93171e0ec0766c24064ea733397eab8b">void</a> <a class="el" href="classtinyssh_1_1NoDelay.html">tinyssh::NoDelay</a>&lt; <a class="el" href="memory_8h.html#a93171e0ec0766c24064ea733397eab8b">NetClient</a> &gt;::apply </td>
+          <td class="memname">static void <a class="el" href="classtinyssh_1_1NoDelay.html">tinyssh::NoDelay</a>&lt; NetClient &gt;::apply </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="memory_8h.html#a93171e0ec0766c24064ea733397eab8b">NetClient</a> &amp;&#160;</td>
+          <td class="paramtype">NetClient &amp;&#160;</td>
           <td class="paramname"><em>client</em></td><td>)</td>
           <td></td>
         </tr>
