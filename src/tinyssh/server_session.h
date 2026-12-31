@@ -7,6 +7,8 @@
 #include <Stream.h>
 #include <stdlib.h>
 #include "connection.h"
+#include "memory.h"
+#include "subsystem.h"
 
 namespace tinyssh {
 
@@ -44,7 +46,13 @@ class SSHServerSession : public SSHConnection, public Stream {
         line_((char *)malloc(line_size > 0 ? line_size : 1)),
         line_size_(line_ != nullptr && line_size > 0 ? line_size : 1) {}
 
-  ~SSHServerSession() { free(line_); }
+  ~SSHServerSession() {
+    deleteObject(handler_);
+    free(line_);
+  }
+
+  /** Defines the first element of the list with the available subsystems. */
+  void setSubsystems(SSHSubsystem *first) { subsystems_ = first; }
 
   /** Starts the session on an open network connection. */
   bool begin(::Client &net) {
@@ -69,6 +77,16 @@ class SSHServerSession : public SSHConnection, public Stream {
     if (mode_ == Mode::Exec) {
       running_ = exec_pending_;
       return exec_pending_ ? line_ : nullptr;
+    }
+    if (mode_ == Mode::Subsystem) {
+      running_ = true;  // no other channel can be opened while the handler is active
+      const bool active = handler_->process(*this);
+      running_ = false;
+      if (!active || !channelOpen()) {
+        deleteObject(handler_);
+        exit(0);
+      }
+      return nullptr;
     }
     char *line = mode_ == Mode::Shell ? editLine() : nullptr;
     running_ = line != nullptr;
@@ -172,6 +190,7 @@ class SSHServerSession : public SSHConnection, public Stream {
   bool allowChannel() override { return !ending_ && !running_; }
 
   void onChannelOpened() override {
+    deleteObject(handler_);
     mode_ = Mode::None;
     terminal_ = false;
     exec_pending_ = false;
@@ -198,11 +217,24 @@ class SSHServerSession : public SSHConnection, public Stream {
       exec_pending_ = true;
       return true;
     }
+    if (type.equals("subsystem") && mode_ == Mode::None) {
+      Bytes name = r.string();
+      if (!r.ok()) return false;
+      for (SSHSubsystem *s = subsystems_; s != nullptr; s = s->next_) {
+        if (!name.equals(s->name_)) continue;
+        handler_ = s->createHandler(user_);
+        if (handler_ == nullptr) return false;
+        TINYSSH_LOGI("subsystem: %s", s->name_);
+        mode_ = Mode::Subsystem;
+        return true;
+      }
+      return false;
+    }
     return type.equals("window-change") || type.equals("signal");
   }
 
  private:
-  enum class Mode { None, Shell, Exec };
+  enum class Mode { None, Shell, Exec, Subsystem };
 
   // ------------------------------------------------------------ login
 
@@ -416,6 +448,8 @@ class SSHServerSession : public SSHConnection, public Stream {
   const tinytls::Ed25519 &host_key_;
   SSHAuthenticator &authenticator_;
   const char *prompt_;
+  SSHSubsystem *subsystems_ = nullptr;
+  SSHSubsystemHandler *handler_ = nullptr;
   char *line_;
   size_t line_size_;
   size_t line_len_ = 0;

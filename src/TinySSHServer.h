@@ -103,6 +103,18 @@ class TinySSHServer : public tinyssh::CommandServer, private tinyssh::SSHAuthent
   /// Adds a random source: needed for boards without a hardware random generator
   bool addEntropySource(tinytls::EntropySource &source) { return entropy.addSource(&source); }
 
+  /**
+   * Adds a protocol, e.g. addSubsystem("sftp", sftp) with a TinySFTPServer. The name and the
+   * object must remain valid. Each object can only be added once.
+   */
+  bool addSubsystem(const char *name, tinyssh::SSHSubsystem &subsystem) {
+    if (name == nullptr || subsystem.name_ != nullptr) return false;
+    subsystem.name_ = name;
+    subsystem.next_ = subsystems;
+    subsystems = &subsystem;
+    return true;
+  }
+
   /// Defines the prompt of the shell (default "> "). The text must remain valid
   void setPrompt(const char *text) { prompt = text; }
 
@@ -233,6 +245,7 @@ class TinySSHServer : public tinyssh::CommandServer, private tinyssh::SSHAuthent
   Key keys[TINYSSH_MAX_AUTHORIZED_KEYS];
   int key_count = 0;
   PasswordCallback password_callback = nullptr;
+  tinyssh::SSHSubsystem *subsystems = nullptr;
   const char *prompt = "> ";
   int no_connect_delay = 0;
   bool is_active = false;
@@ -280,6 +293,7 @@ class TinySSHServer : public tinyssh::CommandServer, private tinyssh::SSHAuthent
       connection = tinyssh::createObject<Connection>(client, rng, host_key, authenticator(), prompt,
                                                       (int)max_input_buffer_size);
       if (connection == nullptr) break;
+      connection->session.setSubsystems(subsystems);
       if (!connection->session.begin(connection->net)) {
         remove(connection);
         client.stop();

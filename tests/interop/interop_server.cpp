@@ -1,11 +1,12 @@
 // Server for the tests with the OpenSSH client.
-// Usage: interop_server port host_key_file authorized_key_file
+// Usage: interop_server port host_key_file authorized_key_file sftp_directory
 // Accepts tester/secret and the key. Ends with the command "quit".
 #include <Arduino.h>
 #include <WiFi.h>
 #include <fstream>
 #include <sstream>
-#include "TinySSHServer.h"
+#include "../test_fs.h"
+#include "TinySFTPServer.h"
 
 static bool running = true;
 
@@ -52,10 +53,13 @@ static bool cmdCount(tinyssh::Str &, tinyssh::Vector<tinyssh::Str>, Print &out, 
 }
 
 int run(int argc, char **argv) {
-  if (argc != 4) return 2;
+  if (argc != 5) return 2;
   TinySSHLogger.begin(Serial, TinySSHLogLevel::Info);
   WiFiServer wifi(atoi(argv[1]));
   TinySSHServer<WiFiServer, WiFiClient> server(wifi);
+  TextModeFS files(argv[4]);
+  TinySFTPServer sftp(files);
+  if (!server.addSubsystem("sftp", sftp)) return 7;
   if (!server.setHostKeyText(readFile(argv[2]).c_str())) return 3;
   if (!server.addUser("tester", "secret")) return 4;
   if (!server.addAuthorizedKey("tester", readFile(argv[3]).c_str())) return 5;

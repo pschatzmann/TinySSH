@@ -66,6 +66,12 @@ class SSHConnection : public SSHTransport {
     return done;
   }
 
+  /** Number of bytes that can be written without waiting for the peer. */
+  size_t channelWritable() const {
+    if (!channelOpen() || exchangingKeys() || tx_window_ <= out_len_) return 0;
+    return tx_window_ - out_len_;
+  }
+
   /** Sends the output buffer. Waits while the peer cannot accept data. */
   bool channelFlush() {
     size_t pos = 0;

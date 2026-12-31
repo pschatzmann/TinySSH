@@ -9,7 +9,8 @@ TinySSH is a header-only SSH server and client for Arduino:
 - **Server**: use your own commands from any SSH client. The API corresponds to the
   [TinyTelnetServer](https://github.com/pschatzmann/TinyTelnetServer).
 - **Client**: execute commands on a computer or another board and read the output.
-- **Files**: the SFTP client uploads, downloads and manages files on a computer.
+- **Files**: the SFTP server provides the files of your board, and the SFTP client uploads, downloads
+  and manages files on a computer.
 - **Network**: WiFi, Ethernet and every other library with an Arduino `Client`.
 - **Cryptography**: provided by [TinyTLS](https://github.com/pschatzmann/TinyTLS).
 
@@ -32,7 +33,7 @@ TinySSH has a different goal: a small library that feels like Arduino.
 - **Testable**: the same code runs on the desktop, where it is tested with OpenSSH.
 
 The price is a small scope: there is one modern algorithm for each purpose, and no RSA keys, SCP
-or port forwarding. SFTP is only available as client. TinySSH is also new and has not been audited, see
+or port forwarding. TinySSH is also new and has not been audited, see
 [Security](https://github.com/pschatzmann/TinySSH/wiki/Security). Use one of the libraries above if you need more.
 
 ## Server
@@ -82,6 +83,35 @@ void readUptime() {
   }
 }
 ```
+
+## SFTP Server
+
+`TinySFTPServer` provides the files of an SD card, LittleFS or any other Arduino file system to
+SFTP clients like FileZilla, WinSCP, `sftp` and `scp`:
+
+```cpp
+#include <SD.h>  // before TinySFTPServer.h
+#include "TinySFTPServer.h"
+
+TinySFTPServer sftp(SD);  // or a directory: sftp(SD, "/public")
+
+void setup() {
+  // ... start the SD card and the network, and add a user like above
+  server.addSubsystem("sftp", sftp);
+  server.begin();
+}
+```
+
+It works together with your own commands. Every user who can log in has access to all files below
+the directory; `sftp.setReadOnly(true)` prevents changes. Things to know:
+
+- A connection can open 4 files at the same time (`TINYSFTP_MAX_FILES`).
+- An existing file is not replaced by a rename. The classic `SD` library cannot rename at all, and
+  it does not provide the time of a file.
+- Permissions and times that a client wants to set are ignored.
+- `scp` must use the SFTP protocol. This is the default since OpenSSH 9.0; use `scp -s` with 8.7 to 8.9.
+
+See the example [wifi-sftp-server](examples/wifi-sftp-server/wifi-sftp-server.ino).
 
 ## SFTP Client
 

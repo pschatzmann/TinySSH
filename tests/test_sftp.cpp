@@ -1,5 +1,4 @@
 // TinySFTPClient with the SFTP server of OpenSSH, which works in a temporary directory.
-#include <dirent.h>
 #include <fcntl.h>
 #include <poll.h>
 #include <signal.h>
@@ -10,6 +9,7 @@
 #include <map>
 #include <random>
 #include "TinySFTPClient.h"
+#include "test_fs.h"
 #include "test_main.h"
 
 // Starts the server and exchanges data with it
@@ -99,34 +99,11 @@ class ServerClient : public Client {
   bool ended_ = false;
 };
 
-struct Directory {
-  Directory() {
-    char name[] = "/tmp/tinysftp-XXXXXX";
-    path = mkdtemp(name);
-  }
-  ~Directory() { removeAll(path); }
-  static void removeAll(const std::string &path) {
-    DIR *dir = opendir(path.c_str());
-    while (dirent *e = readdir(dir)) {
-      std::string name = e->d_name, full = path + "/" + name;
-      if (name == "." || name == "..") continue;
-      if (e->d_type == DT_DIR) {
-        removeAll(full);
-      } else {
-        unlink(full.c_str());
-      }
-    }
-    closedir(dir);
-    rmdir(path.c_str());
-  }
-  std::string path;
-};
-
 class TestSFTP : public TinySFTPClient {
  public:
   TestSFTP() : TinySFTPClient(server) {}
   ~TestSFTP() { end(); }
-  Directory dir;
+  HostDirectory dir;
   ServerClient server;
 
  protected:

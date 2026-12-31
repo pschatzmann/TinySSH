@@ -12,6 +12,16 @@ foreach(group keys_ cipher_ buffer_ commands_ loopback_ flow_ fuzz_no_access
   set_tests_properties(${group} PROPERTIES TIMEOUT 120)
 endforeach()
 
+# The SFTP server with the SFTP client
+add_executable(tinysftp_server_tests test_main.cpp test_sftp_server.cpp)
+target_link_libraries(tinysftp_server_tests PRIVATE tinyssh_desktop)
+target_compile_options(tinysftp_server_tests PRIVATE -Wall -Wextra -Werror)
+target_compile_definitions(tinysftp_server_tests PRIVATE TINYSSH_REKEY_BYTES=50000 TINYSSH_ACCEPT_INTERVAL_MS=0)
+foreach(group server_files server_fuzz_1 server_fuzz_2)
+  add_test(NAME sftp_${group} COMMAND tinysftp_server_tests ${group})
+  set_tests_properties(sftp_${group} PROPERTIES TIMEOUT 120)
+endforeach()
+
 # Tests with a short keepalive time
 add_executable(tinyssh_timeout_tests test_main.cpp test_timeouts.cpp)
 target_link_libraries(tinyssh_timeout_tests PRIVATE tinyssh_desktop)
@@ -40,6 +50,8 @@ endif()
 add_executable(interop_server interop/interop_server.cpp interop/main.cpp)
 target_link_libraries(interop_server PRIVATE tinyssh_desktop)
 target_compile_options(interop_server PRIVATE -Wall -Wextra -Werror)
+# accept() of the emulator waits 200 ms if there is no new connection
+target_compile_definitions(interop_server PRIVATE TINYSSH_ACCEPT_INTERVAL_MS=2000)
 add_executable(interop_client interop/interop_client.cpp interop/main.cpp)
 target_link_libraries(interop_client PRIVATE tinyssh_desktop)
 target_compile_options(interop_client PRIVATE -Wall -Wextra -Werror)

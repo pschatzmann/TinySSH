@@ -6,6 +6,7 @@
 
 #include <limits.h>
 #include "TinySSHClient.h"
+#include "tinyssh/sftp_protocol.h"
 
 /// Buffer of the SFTP client for small writes, in bytes. At least 256
 #ifndef TINYSFTP_BUFFER_SIZE
@@ -17,36 +18,11 @@
 #define TINYSFTP_MAX_HANDLE 64
 #endif
 
-/// Result of an SFTP operation
-enum class SFTPStatus {
-  Ok = 0,            ///< No error.
-  Eof,               ///< End of the file.
-  NoSuchFile,        ///< The file or directory does not exist.
-  PermissionDenied,  ///< The user has no permission.
-  Failure,           ///< Any other error on the server, e.g. the file exists or the disk is full.
-  BadMessage,        ///< The server or the client does not understand a message.
-  NoConnection,      ///< SFTP is not active: call begin().
-  ConnectionLost,    ///< The connection has ended.
-  Unsupported,       ///< The server does not support the operation.
-  Timeout,           ///< The server did not answer in time.
-  Busy,              ///< Another operation was called while the files are listed.
-  LocalError         ///< The data could not be written to the local destination.
-};
-
 /// How a file is opened
 enum class SFTPMode {
   Read,   ///< Reads an existing file.
   Write,  ///< Creates a file, or replaces its content.
   Append  ///< Writes to the end of a file, which is created if it does not exist.
-};
-
-/// Description of a file
-struct SFTPInfo {
-  const char *name = "";      ///< Name without the directory. Only valid in the callback of list().
-  uint64_t size = 0;          ///< Size in bytes.
-  uint32_t modified = 0;      ///< Time of the last change in seconds since 1970, or 0.
-  uint32_t permissions = 0;   ///< Type and permissions as used by POSIX, or 0.
-  bool is_directory = false;  ///< True for a directory.
 };
 
 class TinySFTPClient;
@@ -162,14 +138,14 @@ class TinySFTPClient {
     session_++;
     reset();
     // The answer to this message has no request number
-    if (!writeU32(5) || !writeU8(MsgInit) || !writeU32(3)) return broken(SFTPStatus::ConnectionLost);
+    if (!writeU32(5) || !writeU8(tinyssh::SftpInit) || !writeU32(3)) return broken(SFTPStatus::ConnectionLost);
     uint32_t len, version;
     uint8_t type;
     if (!readRaw32(len)) return false;
     if (len < 5 || len > MaxMessage) return broken(SFTPStatus::BadMessage);
     body_ = len;
     if (!readU8(type) || !readU32(version)) return false;
-    if (type != MsgVersion || version < 3) return broken(SFTPStatus::BadMessage);
+    if (type != tinyssh::SftpVersion || version < 3) return broken(SFTPStatus::BadMessage);
     return skipBody() && setStatus(SFTPStatus::Ok);
   }
 
@@ -192,21 +168,7 @@ class TinySFTPClient {
 
   /// Text of the last result
   const char *statusText() const {
-    switch (status_) {
-      case SFTPStatus::Ok: return "success";
-      case SFTPStatus::Eof: return "end of file";
-      case SFTPStatus::NoSuchFile: return "no such file";
-      case SFTPStatus::PermissionDenied: return "permission denied";
-      case SFTPStatus::Failure: return "failure";
-      case SFTPStatus::BadMessage: return "bad message";
-      case SFTPStatus::NoConnection: return "SFTP is not active";
-      case SFTPStatus::ConnectionLost: return "connection lost";
-      case SFTPStatus::Unsupported: return "not supported by the server";
-      case SFTPStatus::Timeout: return "timeout";
-      case SFTPStatus::Busy: return "busy";
-      case SFTPStatus::LocalError: return "local write error";
-    }
-    return "unknown error";
+    return tinyssh::sftpStatusString(status_);
   }
 
   /// Defines how long to wait for data of the server in ms (default 30000)
@@ -264,10 +226,10 @@ class TinySFTPClient {
   bool list(const char *path, Callback callback) {
     uint8_t handle[TINYSFTP_MAX_HANDLE];
     uint8_t handle_len = 0;
-    if (!request(MsgOpenDir, path) || !receiveHandle(handle, handle_len)) return false;
+    if (!request(tinyssh::SftpOpenDir, path) || !receiveHandle(handle, handle_len)) return false;
     bool ok = true;
     while (ok) {
-      ok = send(MsgReadDir, 4 + handle_len) && writeString(handle, handle_len) && receive(MsgName);
+      ok = send(tinyssh::SftpReadDir, 4 + handle_len) && writeString(handle, handle_len) && receive(tinyssh::SftpName);
       uint32_t count = 0;
       ok = ok && readU32(count);
       if (ok && count == 0) ok = setStatus(SFTPStatus::Eof);  // not expected: prevents an endless loop
@@ -289,7 +251,7 @@ class TinySFTPClient {
 
   /// Provides the description of a file or directory, without its name
   bool info(const char *path, SFTPInfo &result) {
-    return request(MsgStat, path) && receive(MsgAttrs) && readAttributes(result) && skipBody() &&
+    return request(tinyssh::SftpStat, path) && receive(tinyssh::SftpAttrs) && readAttributes(result) && skipBody() &&
            setStatus(SFTPStatus::Ok);
   }
 
@@ -300,23 +262,23 @@ class TinySFTPClient {
   }
 
   /// Deletes a file
-  bool remove(const char *path) { return request(MsgRemove, path) && receiveStatus(); }
+  bool remove(const char *path) { return request(tinyssh::SftpRemove, path) && receiveStatus(); }
 
   /// Renames or moves a file or directory. The new name must not exist
   bool rename(const char *from, const char *to) {
     const uint32_t from_len = strlen(from), to_len = strlen(to);
-    return send(MsgRename, 8 + from_len + to_len) && writeString((const uint8_t *)from, from_len) &&
+    return send(tinyssh::SftpRename, 8 + from_len + to_len) && writeString((const uint8_t *)from, from_len) &&
            writeString((const uint8_t *)to, to_len) && receiveStatus();
   }
 
   /// Creates a directory
   bool mkdir(const char *path) {
     const uint32_t len = strlen(path);
-    return send(MsgMkDir, 8 + len) && writeString((const uint8_t *)path, len) && writeU32(0) && receiveStatus();
+    return send(tinyssh::SftpMkDir, 8 + len) && writeString((const uint8_t *)path, len) && writeU32(0) && receiveStatus();
   }
 
   /// Deletes an empty directory
-  bool rmdir(const char *path) { return request(MsgRmDir, path) && receiveStatus(); }
+  bool rmdir(const char *path) { return request(tinyssh::SftpRmDir, path) && receiveStatus(); }
 
  protected:
   /// Uses any other connection to an SFTP server
@@ -333,29 +295,7 @@ class TinySFTPClient {
  private:
   friend class SFTPFile;
 
-  enum Message : uint8_t {
-    MsgInit = 1,
-    MsgVersion = 2,
-    MsgOpen = 3,
-    MsgClose = 4,
-    MsgRead = 5,
-    MsgWrite = 6,
-    MsgFStat = 8,
-    MsgOpenDir = 11,
-    MsgReadDir = 12,
-    MsgRemove = 13,
-    MsgMkDir = 14,
-    MsgRmDir = 15,
-    MsgStat = 17,
-    MsgRename = 18,
-    MsgStatus = 101,
-    MsgHandle = 102,
-    MsgData = 103,
-    MsgName = 104,
-    MsgAttrs = 105
-  };
-
-  static constexpr uint32_t MaxMessage = 256 * 1024;  // limit of OpenSSH
+  static constexpr uint32_t MaxMessage = tinyssh::SftpMaxMessage;
   static constexpr uint32_t MaxChunk = 32768;         // every server must support this size
   static constexpr uint32_t MinChunk = 1024;
   static constexpr uint32_t MaxPending = 16;  // the answers must fit into the receive buffer
@@ -505,7 +445,7 @@ class TinySFTPClient {
     uint8_t type;
     uint32_t id;
     if (!receiveHeader(type, id)) return false;
-    if (id != request_ || (type != expected && type != MsgStatus)) return broken(SFTPStatus::BadMessage);
+    if (id != request_ || (type != expected && type != tinyssh::SftpStatus)) return broken(SFTPStatus::BadMessage);
     if (type == expected) return true;
     // A success is not expected here
     return readStatus() ? broken(SFTPStatus::BadMessage) : false;
@@ -516,13 +456,13 @@ class TinySFTPClient {
     uint8_t type;
     uint32_t id;
     if (!receiveHeader(type, id)) return false;
-    if (id != request_ || type != MsgStatus) return broken(SFTPStatus::BadMessage);
+    if (id != request_ || type != tinyssh::SftpStatus) return broken(SFTPStatus::BadMessage);
     return readStatus();
   }
 
   bool receiveHandle(uint8_t *handle, uint8_t &handle_len) {
     uint32_t len;
-    if (!receive(MsgHandle) || !readU32(len)) return false;
+    if (!receive(tinyssh::SftpHandle) || !readU32(len)) return false;
     if (len == 0 || len > TINYSFTP_MAX_HANDLE) {
       TINYSSH_LOGE("increase TINYSFTP_MAX_HANDLE to %u", (unsigned)len);
       return broken(SFTPStatus::BadMessage);
@@ -533,20 +473,20 @@ class TinySFTPClient {
   }
 
   bool closeHandle(const uint8_t *handle, uint8_t len) {
-    return send(MsgClose, 4 + len) && writeString(handle, len) && receiveStatus();
+    return send(tinyssh::SftpClose, 4 + len) && writeString(handle, len) && receiveStatus();
   }
 
   bool readAttributes(SFTPInfo &info) {
     uint32_t flags, value, low;
     if (!readU32(flags)) return false;
-    if (flags & 1) {
+    if (flags & tinyssh::SftpHasSize) {
       if (!readU32(value) || !readU32(low)) return false;
       info.size = ((uint64_t)value << 32) | low;
     }
-    if ((flags & 2) && !skip(8)) return false;  // user and group
-    if ((flags & 4) && !readU32(info.permissions)) return false;
-    if ((flags & 8) && (!readU32(value) || !readU32(info.modified))) return false;
-    if (flags & 0x80000000UL) {  // extensions
+    if ((flags & tinyssh::SftpHasOwner) && !skip(8)) return false;
+    if ((flags & tinyssh::SftpHasPermissions) && !readU32(info.permissions)) return false;
+    if ((flags & tinyssh::SftpHasTimes) && (!readU32(value) || !readU32(info.modified))) return false;
+    if (flags & tinyssh::SftpHasExtensions) {
       if (!readU32(value)) return false;
       while (value-- > 0) {
         if (!skipString() || !skipString()) return false;
@@ -600,10 +540,10 @@ class TinySFTPClient {
 
   bool open(SFTPFile &file, const char *path, SFTPMode mode, bool with_size) {
     const uint32_t len = strlen(path);
-    const uint32_t flags = mode == SFTPMode::Read    ? 0x01
-                           : mode == SFTPMode::Write ? 0x02 | 0x08 | 0x10   // write, create, truncate
-                                                     : 0x02 | 0x04 | 0x08;  // write, append, create
-    if (!send(MsgOpen, 12 + len) || !writeString((const uint8_t *)path, len) || !writeU32(flags) || !writeU32(0) ||
+    const uint32_t flags = mode == SFTPMode::Read    ? tinyssh::SftpFlagRead
+                           : mode == SFTPMode::Write ? tinyssh::SftpFlagWrite | tinyssh::SftpFlagCreate | tinyssh::SftpFlagTruncate
+                                                     : tinyssh::SftpFlagWrite | tinyssh::SftpFlagAppend | tinyssh::SftpFlagCreate;
+    if (!send(tinyssh::SftpOpen, 12 + len) || !writeString((const uint8_t *)path, len) || !writeU32(flags) || !writeU32(0) ||
         !receiveHandle(file.handle_, file.handle_len_)) {
       return false;
     }
@@ -613,8 +553,8 @@ class TinySFTPClient {
     file.next_read_ = MinChunk;
     if (mode != SFTPMode::Write && with_size) {
       SFTPInfo info;
-      if (!send(MsgFStat, 4 + file.handle_len_) || !writeString(file.handle_, file.handle_len_) ||
-          !receive(MsgAttrs) || !readAttributes(info) || !skipBody()) {
+      if (!send(tinyssh::SftpFStat, 4 + file.handle_len_) || !writeString(file.handle_, file.handle_len_) ||
+          !receive(tinyssh::SftpAttrs) || !readAttributes(info) || !skipBody()) {
         finish(file, false);
         return false;
       }
@@ -642,11 +582,11 @@ class TinySFTPClient {
     if (body_ > 0) return 1;
     const uint32_t size = file.next_read_;
     uint32_t len;
-    if (!sendHeader(MsgRead, 16 + file.handle_len_) || !writeString(file.handle_, file.handle_len_) ||
+    if (!sendHeader(tinyssh::SftpRead, 16 + file.handle_len_) || !writeString(file.handle_, file.handle_len_) ||
         !writeU64(file.position_) || !writeU32(size)) {
       return -1;
     }
-    if (!receive(MsgData)) return active_ && status_ == SFTPStatus::Eof ? 0 : -1;
+    if (!receive(tinyssh::SftpData)) return active_ && status_ == SFTPStatus::Eof ? 0 : -1;
     if (!readU32(len)) return -1;
     if (len != body_ || len > size) {
       broken(SFTPStatus::BadMessage);
@@ -689,7 +629,7 @@ class TinySFTPClient {
     while (pending_ > 0 && (pending_ >= MaxPending || net_.available() > 0)) {
       if (!receiveWriteResult()) return false;
     }
-    if (!sendHeader(MsgWrite, 16 + file.handle_len_ + len) || !writeString(file.handle_, file.handle_len_) ||
+    if (!sendHeader(tinyssh::SftpWrite, 16 + file.handle_len_ + len) || !writeString(file.handle_, file.handle_len_) ||
         !writeU64(position) || !writeString(data, len)) {
       return false;
     }
@@ -708,7 +648,7 @@ class TinySFTPClient {
     uint8_t type;
     uint32_t id;
     if (!receiveHeader(type, id)) return false;
-    if (type != MsgStatus || request_ - id >= pending_) return broken(SFTPStatus::BadMessage);
+    if (type != tinyssh::SftpStatus || request_ - id >= pending_) return broken(SFTPStatus::BadMessage);
     const SFTPStatus previous = status_;
     if (readStatus()) {
       status_ = previous;
