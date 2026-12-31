@@ -1,18 +1,17 @@
 var searchData=
 [
-  ['packetreader_0',['PacketReader',['../classtinyssh_1_1PacketReader.html#a71e58ce7b3050c7b0416e1e2cf9a8430',1,'tinyssh::PacketReader']]],
-  ['packetwriter_1',['PacketWriter',['../classtinyssh_1_1PacketWriter.html#a4073bcfff512516ebfdf9bedc9020be7',1,'tinyssh::PacketWriter']]],
-  ['peek_2',['peek',['../classSFTPFile.html#ae17573ec282badf8758e227887787d4d',1,'SFTPFile::peek()'],['../classtinyssh_1_1RingBuffer.html#a2d422debd1dee4a88d9988618ab674c8',1,'tinyssh::RingBuffer::peek()'],['../classtinyssh_1_1SSHServerSession.html#a99a42b70e37e855b4e7ba5c4b9ab073a',1,'tinyssh::SSHServerSession::peek()'],['../classTinySSHClient.html#ab1179048e0a06d2f66ada178bd78b396',1,'TinySSHClient::peek()']]],
-  ['poll_3',['poll',['../classtinyssh_1_1SSHTransport.html#a2171bfebe172792984b77b4554382021',1,'tinyssh::SSHTransport']]],
-  ['pop_4',['pop',['../classtinyssh_1_1RingBuffer.html#ade602fac90230b749f502fa1f0e3c47b',1,'tinyssh::RingBuffer']]],
-  ['position_5',['position',['../classSFTPFile.html#a67e15b7d3aa2b8677aeeb5c1b895c230',1,'SFTPFile::position()'],['../classtinyssh_1_1PacketReader.html#a90c5dd5ede875656e6eed3fbd9080121',1,'tinyssh::PacketReader::position()']]],
-  ['process_6',['process',['../classtinyssh_1_1SSHServerSession.html#a69e7b791669ef622c94e7798f4fb2591',1,'tinyssh::SSHServerSession']]],
-  ['processcommand_7',['processcommand',['../classtinyssh_1_1CommandServer.html#a847c467f76ebdb78f49a0a4a374bd727',1,'tinyssh::CommandServer::processCommand()'],['../classTinySSHServer.html#a680d5b1874daa10cdce92649bcae8963',1,'TinySSHServer::processCommand()']]],
-  ['processcommandundefined_8',['processCommandUndefined',['../classtinyssh_1_1CommandServer.html#adfcd69d064e491d72f1b5a235a2381ee',1,'tinyssh::CommandServer']]],
-  ['processline_9',['processLine',['../classtinyssh_1_1CommandServer.html#a6a1156430e033d7404010512bc0840ac',1,'tinyssh::CommandServer']]],
-  ['protocolerror_10',['protocolError',['../classtinyssh_1_1SSHTransport.html#aad40c12503f0c62d00097762d3a45dcb',1,'tinyssh::SSHTransport']]],
-  ['publickey_11',['publicKey',['../classTinySSHClient.html#a199dd549f66fb621aa5a3c73cc9ab3a8',1,'TinySSHClient']]],
-  ['push_12',['push',['../classtinyssh_1_1RingBuffer.html#a68a045c6e1a6e6d6bcae9986d3bd248e',1,'tinyssh::RingBuffer']]],
-  ['push_5fback_13',['push_back',['../classtinyssh_1_1Vector.html#acce190b35441221922fb1ad246e2ab88',1,'tinyssh::Vector']]],
-  ['put_14',['put',['../classTinySFTPClient.html#a5a5e336356bdf97c40be29fe36c49e06',1,'TinySFTPClient']]]
+  ['ok_0',['ok',['../classtinyssh_1_1PacketWriter.html#a316a34b4d9591694ac73262e1f3a9f38',1,'tinyssh::PacketWriter::ok()'],['../classtinyssh_1_1PacketReader.html#a0aca7b9de19eb6509f3dd502955e2ff3',1,'tinyssh::PacketReader::ok()']]],
+  ['onchannelopened_1',['onchannelopened',['../classtinyssh_1_1SSHConnection.html#a1983c2a04d7491a7f13e913d90c1dd9b',1,'tinyssh::SSHConnection::onChannelOpened()'],['../classtinyssh_1_1SSHServerSession.html#a770549dc7a85f04e39bddd1633d70df0',1,'tinyssh::SSHServerSession::onChannelOpened()']]],
+  ['onchannelreply_2',['onchannelreply',['../classtinyssh_1_1SSHConnection.html#af587c7b1605fbea3131ef948741b625e',1,'tinyssh::SSHConnection::onChannelReply()'],['../classtinyssh_1_1SSHClientSession.html#aa1f32b05dd237f2c16726ea2406e3cd3',1,'tinyssh::SSHClientSession::onChannelReply()']]],
+  ['onchannelrequest_3',['onchannelrequest',['../classtinyssh_1_1SSHConnection.html#af845a5db809957f693d6993b4f2756b7',1,'tinyssh::SSHConnection::onChannelRequest()'],['../classtinyssh_1_1SSHServerSession.html#a2c62745ecc831d9e04ef7840402dc1ae',1,'tinyssh::SSHServerSession::onChannelRequest()'],['../classtinyssh_1_1SSHClientSession.html#a8f8e0be437534927b1caeb61272c52f7',1,'tinyssh::SSHClientSession::onChannelRequest()']]],
+  ['onconnectionmessage_4',['onConnectionMessage',['../classtinyssh_1_1SSHConnection.html#a8ea99d7601389203283d354a3263dd52',1,'tinyssh::SSHConnection']]],
+  ['onhostkey_5',['onhostkey',['../classtinyssh_1_1SSHTransport.html#a5aa7a4bb0b3a600ec1a70cf9d2b2983e',1,'tinyssh::SSHTransport::onHostKey()'],['../classtinyssh_1_1SSHClientSession.html#a6ddf1a48120d07c10073febc18c39e79',1,'tinyssh::SSHClientSession::onHostKey(const uint8_t pub[32]) override']]],
+  ['onmessage_6',['onmessage',['../classtinyssh_1_1SSHClientSession.html#a93ac13818ffc81ae6e37ec3e57fa3beb',1,'tinyssh::SSHClientSession::onMessage()'],['../classtinyssh_1_1SSHTransport.html#a974585c6cd0e81352a13256d7ca6fa19',1,'tinyssh::SSHTransport::onMessage()'],['../classtinyssh_1_1SSHServerSession.html#adf44eab0ea167bb4158c99e847b7408d',1,'tinyssh::SSHServerSession::onMessage()']]],
+  ['open_7',['open',['../classTinySFTPClient.html#a7618eca9c62b6af7b5f4bca79a7840a8',1,'TinySFTPClient::open()'],['../classtinyssh_1_1PacketCipher.html#a328f284975de6590a8aae125d17846fa',1,'tinyssh::PacketCipher::open()'],['../classtinyssh_1_1SFTPStorage.html#a12fe54cecae81a665b9cc7fe992c3cd5',1,'tinyssh::SFTPStorage::open()'],['../classtinyssh_1_1ArduinoStorage.html#ae3f537d83cc20ec038553e99ca3f89fc',1,'tinyssh::ArduinoStorage::open()']]],
+  ['openchannel_8',['openchannel',['../classTinySFTPClient.html#a9259572bd3a96709f4df0a98cc6b38db',1,'TinySFTPClient::openChannel()'],['../classtinyssh_1_1SSHConnection.html#a3cc56a21a3b05601c5db445c49c3c0a9',1,'tinyssh::SSHConnection::openChannel()']]],
+  ['operator_20bool_9',['operator bool',['../classSFTPFile.html#a17fa1d299428241f61c8b3b8abdb50b6',1,'SFTPFile::operator bool()'],['../classTinySFTPClient.html#a653541928812921491580a4ec8859f47',1,'TinySFTPClient::operator bool()'],['../classTinySSHClient.html#a3cbd14b69ba9bf9cdd6bcdebfdd5395a',1,'TinySSHClient::operator bool()']]],
+  ['operator_21_3d_10',['operator!=',['../classtinyssh_1_1Str.html#a8dfd80e6cc09e1b53f85112334a0c671',1,'tinyssh::Str']]],
+  ['operator_3d_11',['operator=',['../classSFTPFile.html#a40512f6b4e01e1ddf2a7e443559cf51c',1,'SFTPFile']]],
+  ['operator_3d_3d_12',['operator==',['../classtinyssh_1_1Str.html#a6ba1ba7dc40ba4958d24dc46d197e6f6',1,'tinyssh::Str']]],
+  ['operator_5b_5d_13',['operator[]',['../classtinyssh_1_1Str.html#af3aab42ab97aba8c7f3a857654dcc09e',1,'tinyssh::Str::operator[]()'],['../classtinyssh_1_1Vector.html#af4e522875b4e7a2ce7a5574bcdddc8d6',1,'tinyssh::Vector::operator[]()']]]
 ];

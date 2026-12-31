@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['nodelay_0',['NoDelay',['../classtinyssh_1_1NoDelay.html',1,'tinyssh']]]
+  ['keyformat_0',['KeyFormat',['../classtinyssh_1_1KeyFormat.html',1,'tinyssh']]]
 ];

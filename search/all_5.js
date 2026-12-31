@@ -1,7 +1,7 @@
 var searchData=
 [
   ['fail_0',['fail',['../classtinyssh_1_1SSHTransport.html#acf78cb4405100c4f107e685b785c55bd',1,'tinyssh::SSHTransport']]],
-  ['failure_1',['Failure',['../TinySFTPClient_8h.html#ab332fcc773d9292c835b38870e936822ae139a585510a502bbf1841cf589f5086',1,'TinySFTPClient.h']]],
+  ['failure_1',['Failure',['../sftp__protocol_8h.html#ab332fcc773d9292c835b38870e936822ae139a585510a502bbf1841cf589f5086',1,'sftp_protocol.h']]],
   ['findcommand_2',['findCommand',['../classtinyssh_1_1CommandServer.html#aebae8a013ddce5fdc2facfd58b59b63f',1,'tinyssh::CommandServer']]],
   ['fingerprint_3',['fingerprint',['../structtinyssh_1_1SSHClientSession_1_1Settings.html#ab0c141c64702263166ee74423548e78c',1,'tinyssh::SSHClientSession::Settings::fingerprint'],['../classtinyssh_1_1KeyFormat.html#a88e271dabbcf8cdf5583407c0c542bc7',1,'tinyssh::KeyFormat::fingerprint(const uint8_t pub[32], char out[FingerprintSize])']]],
   ['fingerprintsize_4',['FingerprintSize',['../classtinyssh_1_1KeyFormat.html#a6e7c8053ee272186a22c10628b5aa912',1,'tinyssh::KeyFormat']]],

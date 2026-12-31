@@ -5,7 +5,7 @@ var searchData=
   ['encrypted_2',['encrypted',['../classtinyssh_1_1SSHTransport.html#a9f6698c549e69e28aa02b59dd799fdbd',1,'tinyssh::SSHTransport']]],
   ['end_3',['end',['../classTinySFTPClient.html#a38b8f7ddd152c5676a6e6ac827c8b1ee',1,'TinySFTPClient::end()'],['../classtinyssh_1_1Vector.html#af46a385d5fa30c11996a79ac3a3520a1',1,'tinyssh::Vector::end()'],['../classtinyssh_1_1CommandServer.html#ab7317b079168eb8246a2b10c4388df2e',1,'tinyssh::CommandServer::end()'],['../classtinyssh_1_1SSHLogger.html#aba395f9b75b4a4ef0e858582b278440b',1,'tinyssh::SSHLogger::end()'],['../classTinySSHServer.html#a608979a456a4213dfd353841eaddce40',1,'TinySSHServer::end()']]],
   ['endswith_4',['endsWith',['../classtinyssh_1_1Str.html#a519425cd1b76450320ff65612f765b0e',1,'tinyssh::Str']]],
-  ['eof_5',['Eof',['../TinySFTPClient_8h.html#ab332fcc773d9292c835b38870e936822a49650dcc55dc413da4032cbe44b15d37',1,'TinySFTPClient.h']]],
+  ['eof_5',['Eof',['../sftp__protocol_8h.html#ab332fcc773d9292c835b38870e936822a49650dcc55dc413da4032cbe44b15d37',1,'sftp_protocol.h']]],
   ['equalconstanttime_6',['equalConstantTime',['../cipher_8h.html#a1f88a49ecf2d6a7ebc0306620f62f3ed',1,'tinyssh']]],
   ['equals_7',['equals',['../structtinyssh_1_1Bytes.html#a41ce19183551e7cc526cace5a8d0cd4d',1,'tinyssh::Bytes::equals()'],['../classtinyssh_1_1Str.html#ac64f3a944d3a2b3a77fe03f9956289d8',1,'tinyssh::Str::equals(const char *other) const']]],
   ['equalsignorecase_8',['equalsIgnoreCase',['../classtinyssh_1_1Str.html#a1e54778ad59d6aa70d199e70ce29041b',1,'tinyssh::Str']]],

@@ -151,6 +151,8 @@ const char *&#160;</td><td class="memItemRight" valign="bottom"><b>hostKeyFinger
 bool&#160;</td><td class="memItemRight" valign="bottom"><b>addEntropySource</b> (tinytls::EntropySource &amp;source)</td></tr>
 <tr class="memdesc:afa851c994904b159d4fcff7b51a4ff01"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds a random source: needed for boards without a hardware random generator. <br /></td></tr>
 <tr class="separator:afa851c994904b159d4fcff7b51a4ff01"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ada50e3b25788e2962ba11e3225d76d4b" id="r_ada50e3b25788e2962ba11e3225d76d4b"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classTinySSHServer.html#ada50e3b25788e2962ba11e3225d76d4b">addSubsystem</a> (const char *name, <a class="el" href="classtinyssh_1_1SSHSubsystem.html">tinyssh::SSHSubsystem</a> &amp;subsystem)</td></tr>
+<tr class="separator:ada50e3b25788e2962ba11e3225d76d4b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a46ec76d3246e516d995a9fa71308e5a7" id="r_a46ec76d3246e516d995a9fa71308e5a7"><td class="memItemLeft" align="right" valign="top"><a id="a46ec76d3246e516d995a9fa71308e5a7" name="a46ec76d3246e516d995a9fa71308e5a7"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>setPrompt</b> (const char *text)</td></tr>
 <tr class="memdesc:a46ec76d3246e516d995a9fa71308e5a7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Defines the prompt of the shell (default "&gt; "). The text must remain valid. <br /></td></tr>
@@ -267,6 +269,45 @@ class TinySSHServer&lt; Server, Client &gt;</div><p>A simple SSH server for Ardu
   </dd>
 </dl>
 </div><h2 class="groupheader">Member Function Documentation</h2>
+<a id="ada50e3b25788e2962ba11e3225d76d4b" name="ada50e3b25788e2962ba11e3225d76d4b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ada50e3b25788e2962ba11e3225d76d4b">&#9670;&#160;</a></span>addSubsystem()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Server , class Client &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classTinySSHServer.html">TinySSHServer</a>&lt; Server, Client &gt;::addSubsystem </td>
+          <td>(</td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>name</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classtinyssh_1_1SSHSubsystem.html">tinyssh::SSHSubsystem</a> &amp;&#160;</td>
+          <td class="paramname"><em>subsystem</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Adds a protocol, e.g. addSubsystem("sftp", sftp) with a <a class="el" href="classTinySFTPServer.html" title="SFTP server for the files of the board. Register it with TinySSHServer::addSubsystem().">TinySFTPServer</a>. The name and the object must remain valid. Each object can only be added once. </p>
+
+</div>
+</div>
 <a id="a06e195b234a704d276a02beb4baa1f3c" name="a06e195b234a704d276a02beb4baa1f3c"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a06e195b234a704d276a02beb4baa1f3c">&#9670;&#160;</a></span>begin()</h2>
 
@@ -358,7 +399,8 @@ template&lt;class Server , class Client &gt; </div>
 
 </div>
 </div>
-<hr/>The documentation for this class was generated from the following file:<ul>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/tinyssh/<a class="el" href="subsystem_8h_source.html">subsystem.h</a></li>
 <li>src/<a class="el" href="TinySSHServer_8h_source.html">TinySSHServer.h</a></li>
 </ul>
 </div><!-- contents -->

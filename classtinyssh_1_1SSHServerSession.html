@@ -101,6 +101,8 @@ Inheritance diagram for tinyssh::SSHServerSession:</div>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a184fede02be770bda645c12be8ab6082" id="r_a184fede02be770bda645c12be8ab6082"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyssh_1_1SSHServerSession.html#a184fede02be770bda645c12be8ab6082">SSHServerSession</a> (tinytls::Drbg &amp;rng, const tinytls::Ed25519 &amp;host_key, <a class="el" href="classtinyssh_1_1SSHAuthenticator.html">SSHAuthenticator</a> &amp;authenticator, const char *prompt, int line_size)</td></tr>
 <tr class="separator:a184fede02be770bda645c12be8ab6082"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afd408f361f5217dbae9eb47564024a05" id="r_afd408f361f5217dbae9eb47564024a05"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyssh_1_1SSHServerSession.html#afd408f361f5217dbae9eb47564024a05">setSubsystems</a> (<a class="el" href="classtinyssh_1_1SSHSubsystem.html">SSHSubsystem</a> *first)</td></tr>
+<tr class="separator:afd408f361f5217dbae9eb47564024a05"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a17c84bff84f4f8eadc57e465aae53c4c" id="r_a17c84bff84f4f8eadc57e465aae53c4c"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyssh_1_1SSHServerSession.html#a17c84bff84f4f8eadc57e465aae53c4c">begin</a> (::Client &amp;net)</td></tr>
 <tr class="separator:a17c84bff84f4f8eadc57e465aae53c4c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a69e7b791669ef622c94e7798f4fb2591" id="r_a69e7b791669ef622c94e7798f4fb2591"><td class="memItemLeft" align="right" valign="top">char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyssh_1_1SSHServerSession.html#a69e7b791669ef622c94e7798f4fb2591">process</a> ()</td></tr>
@@ -144,6 +146,8 @@ Public Member Functions</h2></td></tr>
 <tr class="separator:ad02259e2e253077ecf848761244c42aa inherit pub_methods_classtinyssh_1_1SSHConnection"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a90a80b509a24caebb71b58559a6e496b inherit pub_methods_classtinyssh_1_1SSHConnection" id="r_a90a80b509a24caebb71b58559a6e496b"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyssh_1_1SSHConnection.html#a90a80b509a24caebb71b58559a6e496b">channelWrite</a> (const uint8_t *data, size_t len)</td></tr>
 <tr class="separator:a90a80b509a24caebb71b58559a6e496b inherit pub_methods_classtinyssh_1_1SSHConnection"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a777cc1f4babfa826dfbbd499ce752f2c inherit pub_methods_classtinyssh_1_1SSHConnection" id="r_a777cc1f4babfa826dfbbd499ce752f2c"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyssh_1_1SSHConnection.html#a777cc1f4babfa826dfbbd499ce752f2c">channelWritable</a> () const</td></tr>
+<tr class="separator:a777cc1f4babfa826dfbbd499ce752f2c inherit pub_methods_classtinyssh_1_1SSHConnection"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a1e8b75dd0f424b276af402162788407f inherit pub_methods_classtinyssh_1_1SSHConnection" id="r_a1e8b75dd0f424b276af402162788407f"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyssh_1_1SSHConnection.html#a1e8b75dd0f424b276af402162788407f">channelFlush</a> ()</td></tr>
 <tr class="separator:a1e8b75dd0f424b276af402162788407f inherit pub_methods_classtinyssh_1_1SSHConnection"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac4533a174ea2fd69e4623763de77274f inherit pub_methods_classtinyssh_1_1SSHConnection" id="r_ac4533a174ea2fd69e4623763de77274f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyssh_1_1SSHConnection.html#ac4533a174ea2fd69e4623763de77274f">sendEof</a> ()</td></tr>
@@ -745,6 +749,33 @@ static constexpr size_t&#160;</td><td class="memItemRight" valign="bottom"><b>Ma
 </table>
 </div><div class="memdoc">
 <p>Reads a byte, or returns -1. </p>
+
+</div>
+</div>
+<a id="afd408f361f5217dbae9eb47564024a05" name="afd408f361f5217dbae9eb47564024a05"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afd408f361f5217dbae9eb47564024a05">&#9670;&#160;</a></span>setSubsystems()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void tinyssh::SSHServerSession::setSubsystems </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classtinyssh_1_1SSHSubsystem.html">SSHSubsystem</a> *&#160;</td>
+          <td class="paramname"><em>first</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Defines the first element of the list with the available subsystems. </p>
 
 </div>
 </div>

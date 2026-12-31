@@ -83,14 +83,12 @@ $(function() {
 <div class="contents">
 <div class="textblock"><code>#include &lt;limits.h&gt;</code><br />
 <code>#include &quot;<a class="el" href="TinySSHClient_8h_source.html">TinySSHClient.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="sftp__protocol_8h_source.html">tinyssh/sftp_protocol.h</a>&quot;</code><br />
 </div>
 <p><a href="TinySFTPClient_8h_source.html">Go to the source code of this file.</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
-<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structSFTPInfo.html">SFTPInfo</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Description of a file.  <a href="structSFTPInfo.html#details">More...</a><br /></td></tr>
-<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classSFTPFile.html">SFTPFile</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A file on the server, which is opened with <a class="el" href="classTinySFTPClient.html#a7618eca9c62b6af7b5f4bca79a7840a8" title="Opens a file. The result is false if this was not possible.">TinySFTPClient::open()</a>.  <a href="classSFTPFile.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -111,25 +109,6 @@ Macros</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="enum-members" name="enum-members"></a>
 Enumerations</h2></td></tr>
-<tr class="memitem:ab332fcc773d9292c835b38870e936822" id="r_ab332fcc773d9292c835b38870e936822"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="TinySFTPClient_8h.html#ab332fcc773d9292c835b38870e936822">SFTPStatus</a> { <br />
-&#160;&#160;<a class="el" href="TinySFTPClient_8h.html#ab332fcc773d9292c835b38870e936822aa60852f204ed8028c1c58808b746d115">Ok</a> = 0
-, <a class="el" href="TinySFTPClient_8h.html#ab332fcc773d9292c835b38870e936822a49650dcc55dc413da4032cbe44b15d37">Eof</a>
-, <a class="el" href="TinySFTPClient_8h.html#ab332fcc773d9292c835b38870e936822ae13bda1c3f7ac029e44f9887fe887c95">NoSuchFile</a>
-, <a class="el" href="TinySFTPClient_8h.html#ab332fcc773d9292c835b38870e936822a4b33a686be73bb172407d73b26356275">PermissionDenied</a>
-, <br />
-&#160;&#160;<a class="el" href="TinySFTPClient_8h.html#ab332fcc773d9292c835b38870e936822ae139a585510a502bbf1841cf589f5086">Failure</a>
-, <a class="el" href="TinySFTPClient_8h.html#ab332fcc773d9292c835b38870e936822a0f9752db88f2bd5039095236e8a79917">BadMessage</a>
-, <a class="el" href="TinySFTPClient_8h.html#ab332fcc773d9292c835b38870e936822a7949462a9c3fc6aa6e0b808c573dc1c4">NoConnection</a>
-, <a class="el" href="TinySFTPClient_8h.html#ab332fcc773d9292c835b38870e936822ac1763a62193449f309afa340c9163ea9">ConnectionLost</a>
-, <br />
-&#160;&#160;<a class="el" href="TinySFTPClient_8h.html#ab332fcc773d9292c835b38870e936822ab4080bdf74febf04d578ff105cce9d3f">Unsupported</a>
-, <a class="el" href="TinySFTPClient_8h.html#ab332fcc773d9292c835b38870e936822ac85a251cc457840f1e032f1b733e9398">Timeout</a>
-, <a class="el" href="TinySFTPClient_8h.html#ab332fcc773d9292c835b38870e936822ad8a942ef2b04672adfafef0ad817a407">Busy</a>
-, <a class="el" href="TinySFTPClient_8h.html#ab332fcc773d9292c835b38870e936822aa74af6d76d74a4a8223ba094a33ab60c">LocalError</a>
-<br />
- }</td></tr>
-<tr class="memdesc:ab332fcc773d9292c835b38870e936822"><td class="mdescLeft">&#160;</td><td class="mdescRight">Result of an SFTP operation.  <a href="TinySFTPClient_8h.html#ab332fcc773d9292c835b38870e936822">More...</a><br /></td></tr>
-<tr class="separator:ab332fcc773d9292c835b38870e936822"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a68d5fbb8e854da105abc7e296a84aa0f" id="r_a68d5fbb8e854da105abc7e296a84aa0f"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="TinySFTPClient_8h.html#a68d5fbb8e854da105abc7e296a84aa0f">SFTPMode</a> { <a class="el" href="TinySFTPClient_8h.html#a68d5fbb8e854da105abc7e296a84aa0fa7a1a5f3e79fdc91edf2f5ead9d66abb4">Read</a>
 , <a class="el" href="TinySFTPClient_8h.html#a68d5fbb8e854da105abc7e296a84aa0fa1129c0e4d43f2d121652a7302712cff6">Write</a>
 , <a class="el" href="TinySFTPClient_8h.html#a68d5fbb8e854da105abc7e296a84aa0fa3ac4692f3935a49a0b243eecf529faa9">Append</a>
@@ -167,56 +146,6 @@ Enumerations</h2></td></tr>
 <tr><td class="fieldname"><a id="a68d5fbb8e854da105abc7e296a84aa0fa1129c0e4d43f2d121652a7302712cff6" name="a68d5fbb8e854da105abc7e296a84aa0fa1129c0e4d43f2d121652a7302712cff6"></a>Write&#160;</td><td class="fielddoc"><p>Creates a file, or replaces its content. </p>
 </td></tr>
 <tr><td class="fieldname"><a id="a68d5fbb8e854da105abc7e296a84aa0fa3ac4692f3935a49a0b243eecf529faa9" name="a68d5fbb8e854da105abc7e296a84aa0fa3ac4692f3935a49a0b243eecf529faa9"></a>Append&#160;</td><td class="fielddoc"><p>Writes to the end of a file, which is created if it does not exist. </p>
-</td></tr>
-</table>
-
-</div>
-</div>
-<a id="ab332fcc773d9292c835b38870e936822" name="ab332fcc773d9292c835b38870e936822"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab332fcc773d9292c835b38870e936822">&#9670;&#160;</a></span>SFTPStatus</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">enum class <a class="el" href="TinySFTPClient_8h.html#ab332fcc773d9292c835b38870e936822">SFTPStatus</a></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">strong</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Result of an SFTP operation. </p>
-<table class="fieldtable">
-<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ab332fcc773d9292c835b38870e936822aa60852f204ed8028c1c58808b746d115" name="ab332fcc773d9292c835b38870e936822aa60852f204ed8028c1c58808b746d115"></a>Ok&#160;</td><td class="fielddoc"><p>No error. </p>
-</td></tr>
-<tr><td class="fieldname"><a id="ab332fcc773d9292c835b38870e936822a49650dcc55dc413da4032cbe44b15d37" name="ab332fcc773d9292c835b38870e936822a49650dcc55dc413da4032cbe44b15d37"></a>Eof&#160;</td><td class="fielddoc"><p>End of the file. </p>
-</td></tr>
-<tr><td class="fieldname"><a id="ab332fcc773d9292c835b38870e936822ae13bda1c3f7ac029e44f9887fe887c95" name="ab332fcc773d9292c835b38870e936822ae13bda1c3f7ac029e44f9887fe887c95"></a>NoSuchFile&#160;</td><td class="fielddoc"><p>The file or directory does not exist. </p>
-</td></tr>
-<tr><td class="fieldname"><a id="ab332fcc773d9292c835b38870e936822a4b33a686be73bb172407d73b26356275" name="ab332fcc773d9292c835b38870e936822a4b33a686be73bb172407d73b26356275"></a>PermissionDenied&#160;</td><td class="fielddoc"><p>The user has no permission. </p>
-</td></tr>
-<tr><td class="fieldname"><a id="ab332fcc773d9292c835b38870e936822ae139a585510a502bbf1841cf589f5086" name="ab332fcc773d9292c835b38870e936822ae139a585510a502bbf1841cf589f5086"></a>Failure&#160;</td><td class="fielddoc"><p>Any other error on the server, e.g. the file exists or the disk is full. </p>
-</td></tr>
-<tr><td class="fieldname"><a id="ab332fcc773d9292c835b38870e936822a0f9752db88f2bd5039095236e8a79917" name="ab332fcc773d9292c835b38870e936822a0f9752db88f2bd5039095236e8a79917"></a>BadMessage&#160;</td><td class="fielddoc"><p>The server or the client does not understand a message. </p>
-</td></tr>
-<tr><td class="fieldname"><a id="ab332fcc773d9292c835b38870e936822a7949462a9c3fc6aa6e0b808c573dc1c4" name="ab332fcc773d9292c835b38870e936822a7949462a9c3fc6aa6e0b808c573dc1c4"></a>NoConnection&#160;</td><td class="fielddoc"><p>SFTP is not active: call begin(). </p>
-</td></tr>
-<tr><td class="fieldname"><a id="ab332fcc773d9292c835b38870e936822ac1763a62193449f309afa340c9163ea9" name="ab332fcc773d9292c835b38870e936822ac1763a62193449f309afa340c9163ea9"></a>ConnectionLost&#160;</td><td class="fielddoc"><p>The connection has ended. </p>
-</td></tr>
-<tr><td class="fieldname"><a id="ab332fcc773d9292c835b38870e936822ab4080bdf74febf04d578ff105cce9d3f" name="ab332fcc773d9292c835b38870e936822ab4080bdf74febf04d578ff105cce9d3f"></a>Unsupported&#160;</td><td class="fielddoc"><p>The server does not support the operation. </p>
-</td></tr>
-<tr><td class="fieldname"><a id="ab332fcc773d9292c835b38870e936822ac85a251cc457840f1e032f1b733e9398" name="ab332fcc773d9292c835b38870e936822ac85a251cc457840f1e032f1b733e9398"></a>Timeout&#160;</td><td class="fielddoc"><p>The server did not answer in time. </p>
-</td></tr>
-<tr><td class="fieldname"><a id="ab332fcc773d9292c835b38870e936822ad8a942ef2b04672adfafef0ad817a407" name="ab332fcc773d9292c835b38870e936822ad8a942ef2b04672adfafef0ad817a407"></a>Busy&#160;</td><td class="fielddoc"><p>Another operation was called while the files are listed. </p>
-</td></tr>
-<tr><td class="fieldname"><a id="ab332fcc773d9292c835b38870e936822aa74af6d76d74a4a8223ba094a33ab60c" name="ab332fcc773d9292c835b38870e936822aa74af6d76d74a4a8223ba094a33ab60c"></a>LocalError&#160;</td><td class="fielddoc"><p>The data could not be written to the local destination. </p>
 </td></tr>
 </table>
 

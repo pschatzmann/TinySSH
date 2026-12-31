@@ -118,6 +118,8 @@ Public Member Functions</h2></td></tr>
 <tr class="separator:ad02259e2e253077ecf848761244c42aa"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a90a80b509a24caebb71b58559a6e496b" id="r_a90a80b509a24caebb71b58559a6e496b"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyssh_1_1SSHConnection.html#a90a80b509a24caebb71b58559a6e496b">channelWrite</a> (const uint8_t *data, size_t len)</td></tr>
 <tr class="separator:a90a80b509a24caebb71b58559a6e496b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a777cc1f4babfa826dfbbd499ce752f2c" id="r_a777cc1f4babfa826dfbbd499ce752f2c"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyssh_1_1SSHConnection.html#a777cc1f4babfa826dfbbd499ce752f2c">channelWritable</a> () const</td></tr>
+<tr class="separator:a777cc1f4babfa826dfbbd499ce752f2c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a1e8b75dd0f424b276af402162788407f" id="r_a1e8b75dd0f424b276af402162788407f"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyssh_1_1SSHConnection.html#a1e8b75dd0f424b276af402162788407f">channelFlush</a> ()</td></tr>
 <tr class="separator:a1e8b75dd0f424b276af402162788407f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac4533a174ea2fd69e4623763de77274f" id="r_ac4533a174ea2fd69e4623763de77274f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyssh_1_1SSHConnection.html#ac4533a174ea2fd69e4623763de77274f">sendEof</a> ()</td></tr>
@@ -486,6 +488,32 @@ static constexpr size_t&#160;</td><td class="memItemRight" valign="bottom"><b>Ma
 </table>
 </div><div class="memdoc">
 <p>Reads up to len bytes and returns their number. </p>
+
+</div>
+</div>
+<a id="a777cc1f4babfa826dfbbd499ce752f2c" name="a777cc1f4babfa826dfbbd499ce752f2c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a777cc1f4babfa826dfbbd499ce752f2c">&#9670;&#160;</a></span>channelWritable()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t tinyssh::SSHConnection::channelWritable </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Number of bytes that can be written without waiting for the peer. </p>
 
 </div>
 </div>
