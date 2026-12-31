@@ -6,7 +6,7 @@ var searchData=
   ['len_3',['len',['../structtinyssh_1_1Bytes.html#ad161e8739a2e688520ef0b3e2b16f69f',1,'tinyssh::Bytes']]],
   ['length_4',['length',['../classtinyssh_1_1PacketWriter.html#a9a87d116a4be6acdd0a36b55d485e4ad',1,'tinyssh::PacketWriter::length()'],['../classtinyssh_1_1PacketCipher.html#a76b950c5edad08b3dd42926f249e2b93',1,'tinyssh::PacketCipher::length()'],['../classtinyssh_1_1Str.html#ae99c8cdbaf305fe8db8d9d95cf2aebaa',1,'tinyssh::Str::length()']]],
   ['library_5',['Why another SSH library?',['../index.html#autotoc_md1',1,'']]],
-  ['license_6',['License',['../index.html#autotoc_md9',1,'']]],
+  ['license_6',['License',['../index.html#autotoc_md8',1,'']]],
   ['list_7',['list',['../classTinySFTPClient.html#adaa8ed93bb1369d2e570ba576f3aa4e9',1,'TinySFTPClient']]],
   ['listcontains_8',['listContains',['../structtinyssh_1_1Bytes.html#a8b1da599f1033931372f6862104aa34d',1,'tinyssh::Bytes']]],
   ['liststartswith_9',['listStartsWith',['../structtinyssh_1_1Bytes.html#af1d1c0a802eb003bca1948b93e60a884',1,'tinyssh::Bytes']]],
