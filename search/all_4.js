@@ -12,9 +12,8 @@ var searchData=
   ['error_5fcallback_9',['error_callback',['../classtinyssh_1_1CommandServer.html#a53c95e77c249d7d29042bf31fcca1763',1,'tinyssh::CommandServer']]],
   ['errorstring_10',['errorString',['../protocol_8h.html#a87fef3cf111c481bde20c6b6845c70bc',1,'tinyssh']]],
   ['errortext_11',['errorText',['../classTinySSHClient.html#a007460e0f682d32c0767c10e4d0b770b',1,'TinySSHClient']]],
-  ['examples_20on_20the_20desktop_12',['Examples on the desktop',['../md_docs_2testing.html#autotoc_md18',1,'']]],
-  ['exchangingkeys_13',['exchangingKeys',['../classtinyssh_1_1SSHTransport.html#aff67ec8ead2699fd41bde84a8ecb88ee',1,'tinyssh::SSHTransport']]],
-  ['execute_14',['execute',['../classTinySSHClient.html#ad1db69e13f3ddb73561d9020dd664347',1,'TinySSHClient::execute(const char *command)'],['../classTinySSHClient.html#ad9ec766437fccca29825d089b1c1d1bf',1,'TinySSHClient::execute(const char *command, Print &amp;out)']]],
-  ['exitstatus_15',['exitstatus',['../classtinyssh_1_1SSHClientSession.html#a30afe2fcccd5510dbd4cedf6193e6e3d',1,'tinyssh::SSHClientSession::exitStatus()'],['../classTinySSHClient.html#a310762cf52475f437f7d1ca0aa8c425b',1,'TinySSHClient::exitStatus()']]],
-  ['expected_16',['expected',['../structtinyssh_1_1SSHClientSession_1_1Settings.html#ad12476c8da7823d1af42b064e72f2f02',1,'tinyssh::SSHClientSession::Settings']]]
+  ['exchangingkeys_12',['exchangingKeys',['../classtinyssh_1_1SSHTransport.html#aff67ec8ead2699fd41bde84a8ecb88ee',1,'tinyssh::SSHTransport']]],
+  ['execute_13',['execute',['../classTinySSHClient.html#ad1db69e13f3ddb73561d9020dd664347',1,'TinySSHClient::execute(const char *command)'],['../classTinySSHClient.html#ad9ec766437fccca29825d089b1c1d1bf',1,'TinySSHClient::execute(const char *command, Print &amp;out)']]],
+  ['exitstatus_14',['exitstatus',['../classtinyssh_1_1SSHClientSession.html#a30afe2fcccd5510dbd4cedf6193e6e3d',1,'tinyssh::SSHClientSession::exitStatus()'],['../classTinySSHClient.html#a310762cf52475f437f7d1ca0aa8c425b',1,'TinySSHClient::exitStatus()']]],
+  ['expected_15',['expected',['../structtinyssh_1_1SSHClientSession_1_1Settings.html#ad12476c8da7823d1af42b064e72f2f02',1,'tinyssh::SSHClientSession::Settings']]]
 ];
